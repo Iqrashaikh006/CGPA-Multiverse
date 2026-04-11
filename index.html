@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiverse CGPA Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Input -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-atom fa-spin-pulse"></i>
+                <h1>CGPA <span>Multiverse</span></h1>
+                <p>What if you made different choices?</p>
+            </div>
+
+            <form id="subject-form" class="glass-panel form-panel">
+                <div class="form-group">
+                    <label>Course Name</label>
+                    <input type="text" id="course-name" required placeholder="e.g. Quantum Physics">
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Credits</label>
+                        <input type="number" id="course-credits" required min="1" max="10" value="3">
+                    </div>
+                    <div class="form-group">
+                        <label>Grade Earned</label>
+                        <select id="course-grade" required>
+                            <option value="10">O (10)</option>
+                            <option value="9">A+ (9)</option>
+                            <option value="8">A (8)</option>
+                            <option value="7">B+ (7)</option>
+                            <option value="6">B (6)</option>
+                            <option value="5">C (5)</option>
+                            <option value="0">F (0)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fa-solid fa-plus"></i> Add to Continuum
+                </button>
+            </form>
+
+            <div class="subject-list" id="subject-list">
+                <!-- Courses injected via JS -->
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-dashboard">
+                <div class="insights-panel glass-panel">
+                    <h3><i class="fa-solid fa-wand-magic-sparkles" style="color: var(--theme-scholar);"></i> Timeline Insights</h3>
+                    <p id="ai-suggestion">Add subjects to see what the multiverse predicts for you...</p>
+                </div>
+                
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme" title="Toggle Light/Dark Mode">
+                    <i class="fa-solid fa-sun" id="theme-icon"></i>
+                </button>
+            </div>
+
+            <div class="chart-container glass-panel">
+                <canvas id="radarChart"></canvas>
+            </div>
+
+            <div class="universe-grid">
+                <!-- Prime Universe -->
+                <div class="universe-card prime">
+                    <div class="card-bg"></div>
+                    <h3>Prime Universe</h3>
+                    <p class="story">Your actual reality. The path you truly walked.</p>
+                    <div class="cgpa-display">
+                        <span class="label">True CGPA</span>
+                        <span class="value" id="cgpa-prime">0.00</span>
+                    </div>
+                </div>
+
+                <!-- Scholar Universe -->
+                <div class="universe-card scholar">
+                    <div class="card-bg"></div>
+                    <h3>Scholar Universe</h3>
+                    <p class="story">You skipped every party and lived in the library.</p>
+                    <div class="cgpa-display">
+                        <span class="label">Max CGPA</span>
+                        <span class="value" id="cgpa-scholar">0.00</span>
+                    </div>
+                </div>
+
+                <!-- Slacker Universe -->
+                <div class="universe-card slacker">
+                    <div class="card-bg"></div>
+                    <h3>Slacker Universe</h3>
+                    <p class="story">You played games and crammed 1 hour before exams.</p>
+                    <div class="cgpa-display">
+                        <span class="label">Min CGPA</span>
+                        <span class="value" id="cgpa-slacker">0.00</span>
+                    </div>
+                </div>
+
+                <!-- Chaos Universe -->
+                <div class="universe-card chaos">
+                    <div class="card-bg"></div>
+                    <h3>Chaos Universe</h3>
+                    <p class="story">Total randomness. Will fate favor your grades?</p>
+                    <div class="cgpa-display">
+                        <span class="label">RNG CGPA</span>
+                        <span class="value" id="cgpa-chaos">0.00</span>
+                    </div>
+                    <button class="btn-chaos" id="btn-re-roll-chaos" title="Re-roll chaos timeline">
+                        <i class="fa-solid fa-dice"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
